@@ -1,85 +1,87 @@
 # OpusChess - UCI Chess Engine
 
-Шахматный движок на чистом Python с поддержкой протокола UCI.
+A pure Python chess engine with UCI protocol support.
 
-## Возможности
+*🇷🇺 [Русская версия (Russian version)](README_ru.md)*
 
-### Правила шахмат (FIDE)
-- ✅ Все ходы фигур (пешка, конь, слон, ладья, ферзь, король)
-- ✅ Рокировка (короткая O-O и длинная O-O-O)
-- ✅ Взятие на проходе (en passant)
-- ✅ Превращение пешки (в ферзя, ладью, слона, коня)
-- ✅ Шах, мат, пат
-- ✅ Правило 50 ходов
-- ✅ Троекратное повторение позиции
-- ✅ Недостаточность материала для мата
+## Features
 
-### Протокол UCI
-- ✅ `uci` - идентификация движка
-- ✅ `isready` / `readyok` - проверка готовности
-- ✅ `ucinewgame` - новая игра
-- ✅ `position startpos [moves ...]` - начальная позиция
-- ✅ `position fen <fen> [moves ...]` - позиция из FEN
-- ✅ `go depth <n>` - поиск на глубину n
-- ✅ `stop` - остановить поиск
-- ✅ `quit` - выход
+### Chess Rules (FIDE)
+- ✅ All piece movements (pawn, knight, bishop, rook, queen, king)
+- ✅ Castling (kingside O-O and queenside O-O-O)
+- ✅ En passant capture
+- ✅ Pawn promotion (to queen, rook, bishop, knight)
+- ✅ Check, checkmate, stalemate
+- ✅ 50-move rule
+- ✅ Threefold repetition rule
+- ✅ Insufficient material for checkmate
 
-### Движок поиска
-- ✅ Minimax с альфа-бета отсечением
-- ✅ Итеративное углубление
-- ✅ Quiescence search (поиск спокойствия)
-- ✅ Упорядочивание ходов (MVV-LVA)
-- ✅ Piece-square tables для оценки позиции
-- ✅ **Транспозиционная таблица** (Zobrist hashing, 64MB кэш)
-- ✅ TT move ordering (лучший ход из кэша первым)
-- ✅ **Null Move Pruning** (пропуск хода для отсечения)
-- ✅ **Late Move Reductions** (сокращённый поиск для поздних ходов)
-- ✅ **Killer Move Heuristic** (запоминание ходов с отсечением)
-- ✅ **History Heuristic** (статистика успешных ходов)
+### UCI Protocol
+- ✅ `uci` - engine identification
+- ✅ `isready` / `readyok` - readiness check
+- ✅ `ucinewgame` - new game
+- ✅ `position startpos [moves ...]` - starting position
+- ✅ `position fen <fen> [moves ...]` - position from FEN
+- ✅ `go depth <n>` - search to depth n
+- ✅ `stop` - stop search
+- ✅ `quit` - exit
+
+### Search Engine
+- ✅ Minimax with Alpha-Beta pruning
+- ✅ Iterative Deepening
+- ✅ Quiescence search
+- ✅ Move ordering (MVV-LVA)
+- ✅ Piece-square tables for position evaluation
+- ✅ **Transposition Table** (Zobrist hashing, 64MB cache)
+- ✅ TT move ordering (best move from cache first)
+- ✅ **Null Move Pruning** (skipping a move for cutoff)
+- ✅ **Late Move Reductions** (reduced search depth for late moves)
+- ✅ **Killer Move Heuristic** (remembering moves that caused beta-cutoffs)
+- ✅ **History Heuristic** (statistics of successful moves)
 - ✅ **Principal Variation Search** (PVS)
-- ✅ **Aspiration Windows** (сужение окна альфа-бета)
-- ✅ **Static Exchange Evaluation** (SEE для оценки взятий)
-- ✅ **Futility Pruning** (отсечение бесперспективных ходов)
-- ✅ **Check Extensions** (продление поиска при шахах)
-- ✅ **Internal Iterative Deepening** (IID для позиций без TT-хода)
+- ✅ **Aspiration Windows** (narrowing the alpha-beta window)
+- ✅ **Static Exchange Evaluation** (SEE for capture evaluation)
+- ✅ **Futility Pruning** (pruning unpromising moves)
+- ✅ **Check Extensions** (search extensions on checks)
+- ✅ **Internal Iterative Deepening** (IID for positions without a TT move)
 
-### UCI Опции
-- `Hash` — размер транспозиционной таблицы (1-1024 MB, по умолчанию 64)
-- `Depth` — глубина поиска по умолчанию (1-30, по умолчанию 6)
-- `Ponder` — включить вывод ponder move
-- `UseTranspositionTable` — включить/выключить TT
-- `UseNullMove` — включить/выключить Null Move Pruning
-- `UseLMR` — включить/выключить Late Move Reductions
-- `UseIID` — включить/выключить Internal Iterative Deepening
-- `UseRazoring` — включить/выключить Razoring
-- `UseReverseFutility` — включить/выключить Reverse Futility Pruning
-- `UseLMP` — включить/выключить Late Move Pruning
-- `UseProbcut` — включить/выключить Probcut
-- `UseSingularExtensions` — включить/выключить Singular Extensions
-- `UseCountermove` — включить/выключить Countermove Heuristic
-- `Clear Hash` — очистить транспозиционную таблицу
+### UCI Options
+- `Hash` — Transposition table size (1-1024 MB, default 64)
+- `Depth` — Default search depth (1-30, default 6)
+- `Ponder` — Enable ponder move output
+- `UseTranspositionTable` — Enable/disable TT
+- `UseNullMove` — Enable/disable Null Move Pruning
+- `UseLMR` — Enable/disable Late Move Reductions
+- `UseIID` — Enable/disable Internal Iterative Deepening
+- `UseRazoring` — Enable/disable Razoring
+- `UseReverseFutility` — Enable/disable Reverse Futility Pruning
+- `UseLMP` — Enable/disable Late Move Pruning
+- `UseProbcut` — Enable/disable Probcut
+- `UseSingularExtensions` — Enable/disable Singular Extensions
+- `UseCountermove` — Enable/disable Countermove Heuristic
+- `Clear Hash` — Clear transposition table
 
-### Улучшенная оценка позиции
-- ✅ Структура пешек (сдвоенные, изолированные, проходные, цепи)
-- ✅ Безопасность короля (пешечный щит, открытые линии)
-- ✅ Активность фигур (пара слонов, ладьи на открытых линиях, на 7-й горизонтали)
-- ✅ Мобильность фигур (кони, слоны, ладьи, ферзь)
-- ✅ Контроль центра
+### Improved Position Evaluation
+- ✅ Pawn structure (doubled, isolated, passed, chains)
+- ✅ King safety (pawn shield, open files)
+- ✅ Piece activity (bishop pair, rooks on open files, on the 7th rank)
+- ✅ Piece mobility (knights, bishops, rooks, queen)
+- ✅ Center control
 
-### Эндшпильные знания
-- ✅ **KQ vs K** — ферзь против короля (оттеснение к краю)
-- ✅ **KR vs K** — ладья против короля (форсированный мат)
-- ✅ **KBN vs K** — слон + конь против короля
-- ✅ **KP vs K** — правило квадрата, ладейные пешки
-- ✅ **KR vs KP** — ладья против пешки
+### Endgame Knowledge
+- ✅ **KQ vs K** — Queen vs King (driving to the edge)
+- ✅ **KR vs K** — Rook vs King (forced mate)
+- ✅ **KBN vs K** — Bishop + Knight vs King
+- ✅ **KP vs K** — Square rule, rook pawns
+- ✅ **KR vs KP** — Rook vs Pawn
 
-## Запуск
+## Running
 
 ```bash
 python main.py
 ```
 
-### Пример вывода статистики:
+### Statistics Output Example:
 ```
 info depth 1 score cp 82 nodes 45 time 16 nps 2723 hashfull 0 pv e2e4
 info depth 2 score cp 0 nodes 322 time 118 nps 2718 hashfull 0 pv d2d4 d7d5
@@ -89,25 +91,25 @@ info depth 5 score cp 61 nodes 4751 time 2150 nps 2208 hashfull 2 pv g1f3 g8f6 b
 bestmove g1f3 ponder g8f6
 ```
 
-### Расшифровка полей:
-- `depth` — текущая глубина поиска
-- `score cp` — оценка в сантипешках (+ белые лучше)
-- `nodes` — количество исследованных позиций
-- `time` — время в миллисекундах
-- `nps` — узлов в секунду (скорость)
-- `hashfull` — заполненность хеш-таблицы (0-1000)
-- `pv` — главная линия (лучшие ходы)
-- `ponder` — ожидаемый ответ противника
+### Fields Explanation:
+- `depth` — current search depth
+- `score cp` — centipawn evaluation (+ indicates white is better)
+- `nodes` — number of positions explored
+- `time` — time in milliseconds
+- `nps` — nodes per second (speed)
+- `hashfull` — hash table occupancy (0-1000)
+- `pv` — principal variation (best line of moves)
+- `ponder` — expected opponent's response
 
-После запуска движок ожидает UCI-команды из stdin.
+After launching, the engine waits for UCI commands from stdin.
 
-## Использование с GUI
+## Usage with GUI
 
-1. Откройте любую UCI-совместимую программу (Arena, CuteChess, и т.д.)
-2. Добавьте движок: укажите путь к `main.py`
-3. Начните играть!
+1. Open any UCI-compatible program (Arena, CuteChess, etc.)
+2. Add the engine: point it to the `main.py` file
+3. Start playing!
 
-## Пример использования в консоли
+## Console Usage Example
 
 ```
 > uci
@@ -130,97 +132,97 @@ bestmove g1f3 ponder g8f6
 > quit
 ```
 
-## Структура проекта
+## Project Structure
 
 ```
-├── main.py              # Точка входа
-├── board.py             # Представление доски, FEN, ходы
-├── move_generator.py    # Генерация легальных ходов
-├── evaluation.py        # Оценка позиции
-├── search.py            # Поиск лучшего хода
-├── uci.py               # UCI протокол
-└── README.md            # Документация
+├── main.py              # Entry point
+├── board.py             # Board representation, FEN, moves
+├── move_generator.py    # Legal move generation
+├── evaluation.py        # Position evaluation
+├── search.py            # Best move search
+├── uci.py               # UCI protocol implementation
+└── README.md            # Documentation
 ```
 
-## Отладочные команды
+## Debug Commands
 
-Дополнительные команды (не входят в стандарт UCI):
+Additional commands (not part of standard UCI):
 
-- `d` - показать доску в текстовом виде
-- `perft <depth>` - подсчёт узлов (для тестирования)
-- `bench` - бенчмарк производительности
+- `d` - display board in text format
+- `perft <depth>` - node count (for testing)
+- `bench` - performance benchmark
 
-## История разработки
+## Development History
 
-Последовательность улучшений в хронологическом порядке:
+Sequence of improvements in chronological order:
 
-### Этап 1: Базовая реализация
-1. **Представление доски** (`board.py`) — 64-элементный массив, FEN-парсинг, make/unmake move
-2. **Генератор ходов** (`move_generator.py`) — все легальные ходы FIDE
-3. **Базовая оценка** (`evaluation.py`) — материал + piece-square tables
-4. **Поиск (Minimax)** (`search.py`) — альфа-бета отсечение
-5. **UCI протокол** (`uci.py`) — полная поддержка UCI
+### Stage 1: Basic Implementation
+1. **Board Representation** (`board.py`) — 64-element array, FEN parsing, make/unmake move
+2. **Move Generator** (`move_generator.py`) — all legal FIDE moves
+3. **Basic Evaluation** (`evaluation.py`) — material + piece-square tables
+4. **Search (Minimax)** (`search.py`) — alpha-beta pruning
+5. **UCI Protocol** (`uci.py`) — full UCI support
 
-### Этап 2: Оптимизации поиска
-6. **Транспозиционная таблица** — Zobrist hashing, кэширование позиций
-7. **Null Move Pruning** — пропуск хода для отсечения
-8. **Late Move Reductions (LMR)** — сокращение глубины для поздних ходов
-9. **Killer Move Heuristic** — запоминание ходов с beta-отсечением
-10. **History Heuristic** — статистика успешных ходов
-11. **Principal Variation Search (PVS)** — оптимизация PV-узлов
+### Stage 2: Search Optimizations
+6. **Transposition Table** — Zobrist hashing, position caching
+7. **Null Move Pruning** — skipping a move to force a cutoff
+8. **Late Move Reductions (LMR)** — depth reduction for late moves
+9. **Killer Move Heuristic** — remembering beta-cutoff moves
+10. **History Heuristic** — successful move statistics
+11. **Principal Variation Search (PVS)** — PV node optimization
 
-### Этап 3: Расширенные оптимизации
-12. **Aspiration Windows** — сужение окна альфа-бета
-13. **Static Exchange Evaluation (SEE)** — быстрая оценка взятий
-14. **Futility Pruning** — отсечение бесперспективных тихих ходов
-15. **Check Extensions** — продление поиска при шахах
-16. **Internal Iterative Deepening (IID)** — поиск TT-хода
+### Stage 3: Advanced Optimizations
+12. **Aspiration Windows** — narrowing the alpha-beta window
+13. **Static Exchange Evaluation (SEE)** — fast capture evaluation
+14. **Futility Pruning** — pruning unpromising quiet moves
+15. **Check Extensions** — extending search on checks
+16. **Internal Iterative Deepening (IID)** — TT move search
 
-### Этап 4: Улучшенная оценка
-17. **Структура пешек** — сдвоенные, изолированные, проходные, цепи
-18. **Безопасность короля** — пешечный щит, открытые линии
-19. **Активность фигур** — пара слонов, ладьи на 7-й, открытые линии
-20. **Мобильность** — подсчёт доступных полей для фигур
-21. **Контроль центра** — бонус за центральные пешки
+### Stage 4: Enhanced Evaluation
+17. **Pawn Structure** — doubled, isolated, passed, chains
+18. **King Safety** — pawn shield, open files
+19. **Piece Activity** — bishop pair, rooks on 7th, open files
+20. **Mobility** — counting available squares for pieces
+21. **Center Control** — bonus for central pawns
 
-### Этап 5: Эндшпильные знания
-22. **KQ vs K** — ферзь против короля
-23. **KR vs K** — ладья против короля
-24. **KBN vs K** — слон + конь против короля
-25. **KP vs K** — правило квадрата, оппозиция
-26. **KR vs KP** — ладья против пешки
+### Stage 5: Endgame Knowledge
+22. **KQ vs K** — Queen vs King
+23. **KR vs K** — Rook vs King
+24. **KBN vs K** — Bishop + Knight vs King
+25. **KP vs K** — Square rule, opposition
+26. **KR vs KP** — Rook vs Pawn
 
-### Этап 6: UCI расширения
-27. **UCI Options** — настраиваемые параметры (Hash, Depth, флаги)
-28. **Info callback** — вывод статистики на каждой глубине (depth, nodes, nps, pv, hashfull)
-29. **Contempt** — штраф за ничью в выигрышной позиции
-30. **Repetition avoidance** — избегание повторения ходов
-31. **Ponder move** — вывод ожидаемого ответа противника
+### Stage 6: UCI Extensions
+27. **UCI Options** — configurable settings (Hash, Depth, flags)
+28. **Info callback** — statistics output at each depth (depth, nodes, nps, pv, hashfull)
+29. **Contempt** — draw score penalty in a winning position
+30. **Repetition avoidance** — avoiding draw by repetition
+31. **Ponder move** — outputting expected opponent response
 
-### Этап 7: Продвинутые алгоритмы
-32. **Razoring** — агрессивное отсечение на малых глубинах
+### Stage 7: Advanced Algorithms
+32. **Razoring** — aggressive pruning at low depths
 33. **Reverse Futility Pruning** — Static Null Move Pruning
-34. **Late Move Pruning (LMP)** — пропуск поздних тихих ходов
-35. **Probcut** — предварительное отсечение на больших глубинах
-36. **Singular Extensions** — продление для уникально хорошего хода
-37. **Countermove Heuristic** — запоминание лучших ответов на ходы
+34. **Late Move Pruning (LMP)** — pruning late quiet moves
+35. **Probcut** — early cutoffs at high depths
+36. **Singular Extensions** — extensions for singularly good moves
+37. **Countermove Heuristic** — remembering best replies to moves
 
-## Производительность
+## Performance
 
-Сравнение глубины 5 на стартовой позиции:
+Comparison for depth 5 on the starting position:
 
-| Конфигурация | Узлы | Время | Ускорение |
-|--------------|------|-------|-----------|
-| Все оптимизации OFF | 15,352 | 6.23s | 1.0x |
-| Все оптимизации ON | 4,751 | 2.15s | **2.9x** |
+| Configuration | Nodes | Time | Speedup |
+|---------------|-------|------|---------|
+| All optimizations OFF | 15,352 | 6.23s | 1.0x |
+| All optimizations ON | 4,751 | 2.15s | **2.9x** |
 
-Сокращение узлов: **69%**
+Node reduction: **69%**
 
-## Требования
+## Requirements
 
 - Python 3.8+
-- Без внешних зависимостей
+- No external dependencies
 
-## Лицензия
+## License
 
 MIT License

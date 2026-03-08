@@ -1,5 +1,9 @@
 # OpusChess - UCI Chess Engine
 
+![Python](https://img.shields.io/badge/Python-3.8+-blue?logo=python&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
+![Release](https://img.shields.io/badge/Version-2.0-orange.svg)
+
 Шахматный движок на чистом Python с поддержкой протокола UCI.
 
 *🇬🇧 [English version](README.md)*

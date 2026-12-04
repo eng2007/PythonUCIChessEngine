@@ -1,12 +1,11 @@
 # OpusChess - UCI Chess Engine
 
 ![Python](https://img.shields.io/badge/Python-3.8+-blue?logo=python&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green.svg)
 ![Release](https://img.shields.io/badge/Version-2.0-orange.svg)
 
-A pure Python chess engine with UCI protocol support.
+OpusChess is a pure-Python UCI chess engine. Development began with Claude Opus 4.5.
 
-*🇷🇺 [Русская версия (Russian version)](README_ru.md)*
+[Русская версия](README_ru.md) · [Rust edition](https://github.com/eng2007/rust-uci-chess-engine)
 
 ## Features
 
@@ -79,13 +78,23 @@ A pure Python chess engine with UCI protocol support.
 - ✅ **KP vs K** — Square rule, rook pawns
 - ✅ **KR vs KP** — Rook vs Pawn
 
-## Running
+## Quick start
+
+Requires Python 3.8+ and no external packages. Run from a terminal in this repository on Windows, macOS, or Linux:
 
 ```bash
 python main.py
 ```
 
-### Statistics Output Example:
+The engine reads UCI commands from standard input. A minimal smoke check is:
+
+```bash
+printf 'uci\nisready\nquit\n' | python main.py
+```
+
+On Windows PowerShell, start `python main.py` and enter the commands interactively instead.
+
+## Search output example
 ```
 info depth 1 score cp 82 nodes 45 time 16 nps 2723 hashfull 0 pv e2e4
 info depth 2 score cp 0 nodes 322 time 118 nps 2718 hashfull 0 pv d2d4 d7d5
@@ -227,6 +236,6 @@ Node reduction: **69%**
 - Python 3.8+
 - No external dependencies
 
-## License
+## License and repository scope
 
-MIT License
+This repository has no top-level license file. For bundled engines and historical material, check the license of each component before reusing or redistributing it.

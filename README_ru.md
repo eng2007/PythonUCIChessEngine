@@ -1,7 +1,6 @@
 # OpusChess - UCI Chess Engine
 
 ![Python](https://img.shields.io/badge/Python-3.8+-blue?logo=python&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green.svg)
 ![Release](https://img.shields.io/badge/Version-2.0-orange.svg)
 
 Шахматный движок на чистом Python с поддержкой протокола UCI.
@@ -229,4 +228,4 @@ bestmove g1f3 ponder g8f6
 
 ## Лицензия
 
-MIT License
+В корне репозитория отсутствует файл лицензии. Перед повторным использованием движков и исторических материалов проверьте лицензию каждого компонента.
